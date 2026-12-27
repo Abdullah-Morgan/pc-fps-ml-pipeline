@@ -1,0 +1,907 @@
+{
+  "metrics": {
+    "test_r2": 0.9691,
+    "test_mae": 7.01,
+    "test_rmse": 9.47,
+    "best_cv_r2": 0.9695,
+    "baseline_r2": 0.925,
+    "baseline_mae": 10.94,
+    "baseline_rmse": 14.76,
+    "best_params": {
+      "max_depth": 18,
+      "min_samples_leaf": 2,
+      "n_estimators": 100
+    },
+    "train_rows": 19699,
+    "test_rows": 4925,
+    "total_rows": 24624
+  },
+  "cv_results": [
+    {
+      "n_estimators": 100,
+      "max_depth": 18,
+      "min_samples_leaf": 2,
+      "mean_cv_r2": 0.9695,
+      "std_cv_r2": 0.002
+    },
+    {
+      "n_estimators": 60,
+      "max_depth": 18,
+      "min_samples_leaf": 2,
+      "mean_cv_r2": 0.9693,
+      "std_cv_r2": 0.0019
+    },
+    {
+      "n_estimators": 60,
+      "max_depth": 18,
+      "min_samples_leaf": 5,
+      "mean_cv_r2": 0.9646,
+      "std_cv_r2": 0.0017
+    },
+    {
+      "n_estimators": 100,
+      "max_depth": 18,
+      "min_samples_leaf": 5,
+      "mean_cv_r2": 0.9645,
+      "std_cv_r2": 0.0017
+    },
+    {
+      "n_estimators": 100,
+      "max_depth": 12,
+      "min_samples_leaf": 2,
+      "mean_cv_r2": 0.8941,
+      "std_cv_r2": 0.0046
+    },
+    {
+      "n_estimators": 60,
+      "max_depth": 12,
+      "min_samples_leaf": 2,
+      "mean_cv_r2": 0.8935,
+      "std_cv_r2": 0.0042
+    },
+    {
+      "n_estimators": 100,
+      "max_depth": 12,
+      "min_samples_leaf": 5,
+      "mean_cv_r2": 0.8913,
+      "std_cv_r2": 0.0045
+    },
+    {
+      "n_estimators": 60,
+      "max_depth": 12,
+      "min_samples_leaf": 5,
+      "mean_cv_r2": 0.891,
+      "std_cv_r2": 0.0045
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "GameName_counterStrikeGlobalOffensive",
+      "importance": 21.76
+    },
+    {
+      "feature": "GameName_leagueOfLegends",
+      "importance": 14.57
+    },
+    {
+      "feature": "GpuBandwidth",
+      "importance": 12.79
+    },
+    {
+      "feature": "GpuFP32Performance",
+      "importance": 4.93
+    },
+    {
+      "feature": "GameSetting_max",
+      "importance": 4.92
+    },
+    {
+      "feature": "GameSetting_med",
+      "importance": 4.34
+    },
+    {
+      "feature": "GameName_warframe",
+      "importance": 4.14
+    },
+    {
+      "feature": "GameName_battlefield4",
+      "importance": 3.44
+    },
+    {
+      "feature": "GameName_dota2",
+      "importance": 3.11
+    },
+    {
+      "feature": "GameName_worldOfTanks",
+      "importance": 2.9
+    },
+    {
+      "feature": "CpuTurboClock",
+      "importance": 2.69
+    },
+    {
+      "feature": "GameName_overwatch",
+      "importance": 2.55
+    }
+  ],
+  "sample_predictions": [
+    {
+      "actual": 112.3,
+      "predicted": 113.9
+    },
+    {
+      "actual": 90.3,
+      "predicted": 100.9
+    },
+    {
+      "actual": 94.9,
+      "predicted": 95.0
+    },
+    {
+      "actual": 97.3,
+      "predicted": 97.6
+    },
+    {
+      "actual": 148.9,
+      "predicted": 152.6
+    },
+    {
+      "actual": 89.0,
+      "predicted": 87.4
+    },
+    {
+      "actual": 133.3,
+      "predicted": 141.5
+    },
+    {
+      "actual": 93.9,
+      "predicted": 108.4
+    },
+    {
+      "actual": 159.0,
+      "predicted": 153.8
+    },
+    {
+      "actual": 146.8,
+      "predicted": 141.1
+    },
+    {
+      "actual": 75.0,
+      "predicted": 76.8
+    },
+    {
+      "actual": 328.7,
+      "predicted": 323.8
+    },
+    {
+      "actual": 136.8,
+      "predicted": 129.4
+    },
+    {
+      "actual": 214.5,
+      "predicted": 218.1
+    },
+    {
+      "actual": 111.6,
+      "predicted": 128.5
+    },
+    {
+      "actual": 212.3,
+      "predicted": 208.2
+    },
+    {
+      "actual": 94.7,
+      "predicted": 109.4
+    },
+    {
+      "actual": 139.9,
+      "predicted": 148.6
+    },
+    {
+      "actual": 83.5,
+      "predicted": 83.7
+    },
+    {
+      "actual": 46.3,
+      "predicted": 66.3
+    },
+    {
+      "actual": 148.1,
+      "predicted": 138.4
+    },
+    {
+      "actual": 72.8,
+      "predicted": 72.9
+    },
+    {
+      "actual": 162.5,
+      "predicted": 166.2
+    },
+    {
+      "actual": 167.9,
+      "predicted": 164.1
+    },
+    {
+      "actual": 137.4,
+      "predicted": 125.0
+    },
+    {
+      "actual": 156.4,
+      "predicted": 154.5
+    },
+    {
+      "actual": 163.1,
+      "predicted": 171.3
+    },
+    {
+      "actual": 137.9,
+      "predicted": 126.3
+    },
+    {
+      "actual": 125.2,
+      "predicted": 132.1
+    },
+    {
+      "actual": 152.9,
+      "predicted": 155.1
+    },
+    {
+      "actual": 135.4,
+      "predicted": 142.0
+    },
+    {
+      "actual": 85.0,
+      "predicted": 85.9
+    },
+    {
+      "actual": 136.6,
+      "predicted": 115.6
+    },
+    {
+      "actual": 112.8,
+      "predicted": 110.1
+    },
+    {
+      "actual": 208.5,
+      "predicted": 212.2
+    },
+    {
+      "actual": 43.6,
+      "predicted": 42.9
+    },
+    {
+      "actual": 114.3,
+      "predicted": 112.7
+    },
+    {
+      "actual": 105.2,
+      "predicted": 113.2
+    },
+    {
+      "actual": 83.7,
+      "predicted": 78.5
+    },
+    {
+      "actual": 141.6,
+      "predicted": 138.6
+    },
+    {
+      "actual": 113.5,
+      "predicted": 103.4
+    },
+    {
+      "actual": 73.3,
+      "predicted": 74.3
+    },
+    {
+      "actual": 100.7,
+      "predicted": 116.9
+    },
+    {
+      "actual": 57.8,
+      "predicted": 55.0
+    },
+    {
+      "actual": 137.4,
+      "predicted": 123.8
+    },
+    {
+      "actual": 133.2,
+      "predicted": 124.8
+    },
+    {
+      "actual": 75.9,
+      "predicted": 75.3
+    },
+    {
+      "actual": 61.9,
+      "predicted": 62.5
+    },
+    {
+      "actual": 95.3,
+      "predicted": 107.3
+    },
+    {
+      "actual": 127.1,
+      "predicted": 114.0
+    },
+    {
+      "actual": 168.0,
+      "predicted": 161.0
+    },
+    {
+      "actual": 119.4,
+      "predicted": 105.6
+    },
+    {
+      "actual": 81.4,
+      "predicted": 97.8
+    },
+    {
+      "actual": 109.4,
+      "predicted": 109.6
+    },
+    {
+      "actual": 97.8,
+      "predicted": 101.3
+    },
+    {
+      "actual": 130.9,
+      "predicted": 127.2
+    },
+    {
+      "actual": 90.1,
+      "predicted": 82.2
+    },
+    {
+      "actual": 247.1,
+      "predicted": 239.2
+    },
+    {
+      "actual": 195.7,
+      "predicted": 199.9
+    },
+    {
+      "actual": 184.7,
+      "predicted": 157.0
+    },
+    {
+      "actual": 88.7,
+      "predicted": 102.7
+    },
+    {
+      "actual": 216.3,
+      "predicted": 215.1
+    },
+    {
+      "actual": 187.1,
+      "predicted": 183.2
+    },
+    {
+      "actual": 252.2,
+      "predicted": 247.8
+    },
+    {
+      "actual": 149.6,
+      "predicted": 140.0
+    },
+    {
+      "actual": 183.2,
+      "predicted": 162.4
+    },
+    {
+      "actual": 30.8,
+      "predicted": 31.8
+    },
+    {
+      "actual": 158.5,
+      "predicted": 154.9
+    },
+    {
+      "actual": 93.5,
+      "predicted": 102.7
+    },
+    {
+      "actual": 151.5,
+      "predicted": 138.8
+    },
+    {
+      "actual": 182.4,
+      "predicted": 183.9
+    },
+    {
+      "actual": 227.4,
+      "predicted": 232.9
+    },
+    {
+      "actual": 206.4,
+      "predicted": 201.5
+    },
+    {
+      "actual": 147.8,
+      "predicted": 147.1
+    },
+    {
+      "actual": 95.2,
+      "predicted": 84.5
+    },
+    {
+      "actual": 113.5,
+      "predicted": 114.0
+    },
+    {
+      "actual": 74.6,
+      "predicted": 69.7
+    },
+    {
+      "actual": 156.6,
+      "predicted": 143.4
+    },
+    {
+      "actual": 105.2,
+      "predicted": 122.0
+    },
+    {
+      "actual": 176.4,
+      "predicted": 177.2
+    }
+  ],
+  "options": {
+    "games": [
+      "aWayOut",
+      "airMechStrike",
+      "apexLegends",
+      "battlefield4",
+      "battletech",
+      "callOfDutyWW2",
+      "counterStrikeGlobalOffensive",
+      "destiny2",
+      "dota2",
+      "farCry5",
+      "fortnite",
+      "frostpunk",
+      "grandTheftAuto5",
+      "leagueOfLegends",
+      "overwatch",
+      "pathOfExile",
+      "playerUnknownsBattlegrounds",
+      "radicalHeights",
+      "rainbowSixSiege",
+      "seaOfThieves",
+      "starcraft2",
+      "totalWar3Kingdoms",
+      "warframe",
+      "worldOfTanks"
+    ],
+    "settings": [
+      "max",
+      "med"
+    ],
+    "resolutions": [
+      1080
+    ],
+    "memory_types": [
+      "GDDR5",
+      "GDDR5X",
+      "GDDR6",
+      "HBM2"
+    ]
+  },
+  "numeric_ranges": {
+    "CpuNumberOfCores": {
+      "min": 2.0,
+      "median": 6.0,
+      "max": 12.0
+    },
+    "CpuNumberOfThreads": {
+      "min": 4.0,
+      "median": 12.0,
+      "max": 24.0
+    },
+    "CpuBaseClock": {
+      "min": 100.0,
+      "median": 100.0,
+      "max": 100.0
+    },
+    "CpuTurboClock": {
+      "min": 3800.0,
+      "median": 4250.0,
+      "max": 5000.0
+    },
+    "CpuCacheL3": {
+      "min": 3.0,
+      "median": 16.0,
+      "max": 64.0
+    },
+    "GpuMemorySize": {
+      "min": 3000.0,
+      "median": 8000.0,
+      "max": 16000.0
+    },
+    "GpuMemoryBus": {
+      "min": 96.0,
+      "median": 256.0,
+      "max": 2048.0
+    },
+    "GpuBandwidth": {
+      "min": 84100.0,
+      "median": 336000.0,
+      "max": 616000.0
+    },
+    "GpuBoostClock": {
+      "min": 1076.0,
+      "median": 1650.0,
+      "max": 1905.0
+    },
+    "GpuFP32Performance": {
+      "min": 2138000.0,
+      "median": 6463000.0,
+      "max": 13450000.0
+    },
+    "GameResolution": {
+      "min": 1080.0,
+      "median": 1080.0,
+      "max": 1080.0
+    }
+  },
+  "cpus": {
+    "AMD Ryzen 5 1600X": {
+      "CpuNumberOfCores": 6.0,
+      "CpuNumberOfThreads": 12.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 4000.0,
+      "CpuCacheL3": 16.0
+    },
+    "AMD Ryzen 5 2600": {
+      "CpuNumberOfCores": 6.0,
+      "CpuNumberOfThreads": 12.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 3900.0,
+      "CpuCacheL3": 16.0
+    },
+    "AMD Ryzen 5 2600X": {
+      "CpuNumberOfCores": 6.0,
+      "CpuNumberOfThreads": 12.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 4250.0,
+      "CpuCacheL3": 16.0
+    },
+    "AMD Ryzen 5 3600": {
+      "CpuNumberOfCores": 6.0,
+      "CpuNumberOfThreads": 12.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 4200.0,
+      "CpuCacheL3": 32.0
+    },
+    "AMD Ryzen 5 3600X": {
+      "CpuNumberOfCores": 6.0,
+      "CpuNumberOfThreads": 12.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 4400.0,
+      "CpuCacheL3": 32.0
+    },
+    "AMD Ryzen 7 1700X": {
+      "CpuNumberOfCores": 8.0,
+      "CpuNumberOfThreads": 16.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 3800.0,
+      "CpuCacheL3": 16.0
+    },
+    "AMD Ryzen 7 3700X": {
+      "CpuNumberOfCores": 8.0,
+      "CpuNumberOfThreads": 16.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 4400.0,
+      "CpuCacheL3": 32.0
+    },
+    "AMD Ryzen 7 3800X": {
+      "CpuNumberOfCores": 8.0,
+      "CpuNumberOfThreads": 16.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 4500.0,
+      "CpuCacheL3": 32.0
+    },
+    "AMD Ryzen 9 3900X": {
+      "CpuNumberOfCores": 12.0,
+      "CpuNumberOfThreads": 24.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 4600.0,
+      "CpuCacheL3": 64.0
+    },
+    "Intel Core i3-7100": {
+      "CpuNumberOfCores": 2.0,
+      "CpuNumberOfThreads": 4.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 3900.0,
+      "CpuCacheL3": 3.0
+    },
+    "Intel Core i5-7500": {
+      "CpuNumberOfCores": 4.0,
+      "CpuNumberOfThreads": 4.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 3800.0,
+      "CpuCacheL3": 6.0
+    },
+    "Intel Core i5-7600K": {
+      "CpuNumberOfCores": 4.0,
+      "CpuNumberOfThreads": 4.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 4200.0,
+      "CpuCacheL3": 6.0
+    },
+    "Intel Core i5-8400": {
+      "CpuNumberOfCores": 6.0,
+      "CpuNumberOfThreads": 6.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 4000.0,
+      "CpuCacheL3": 9.0
+    },
+    "Intel Core i5-8600K": {
+      "CpuNumberOfCores": 6.0,
+      "CpuNumberOfThreads": 6.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 4300.0,
+      "CpuCacheL3": 9.0
+    },
+    "Intel Core i5-9400F": {
+      "CpuNumberOfCores": 6.0,
+      "CpuNumberOfThreads": 6.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 4100.0,
+      "CpuCacheL3": 9.0
+    },
+    "Intel Core i7-7700K": {
+      "CpuNumberOfCores": 4.0,
+      "CpuNumberOfThreads": 8.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 4500.0,
+      "CpuCacheL3": 8.0
+    },
+    "Intel Core i7-8700K": {
+      "CpuNumberOfCores": 6.0,
+      "CpuNumberOfThreads": 12.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 4700.0,
+      "CpuCacheL3": 12.0
+    },
+    "Intel Core i7-9700K": {
+      "CpuNumberOfCores": 8.0,
+      "CpuNumberOfThreads": 8.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 4900.0,
+      "CpuCacheL3": 12.0
+    },
+    "Intel Core i9-9900K": {
+      "CpuNumberOfCores": 8.0,
+      "CpuNumberOfThreads": 16.0,
+      "CpuBaseClock": 100.0,
+      "CpuTurboClock": 5000.0,
+      "CpuCacheL3": 16.0
+    }
+  },
+  "gpus": {
+    "AMD Radeon Pro Vega 64": {
+      "GpuMemorySize": 16000.0,
+      "GpuMemoryBus": 2048.0,
+      "GpuBandwidth": 402400.0,
+      "GpuBoostClock": 1350.0,
+      "GpuFP32Performance": 11060000.0,
+      "GpuMemoryType": "HBM2"
+    },
+    "AMD Radeon RX 570": {
+      "GpuMemorySize": 4000.0,
+      "GpuMemoryBus": 256.0,
+      "GpuBandwidth": 224000.0,
+      "GpuBoostClock": 1244.0,
+      "GpuFP32Performance": 5095000.0,
+      "GpuMemoryType": "GDDR5"
+    },
+    "AMD Radeon RX 5700": {
+      "GpuMemorySize": 8000.0,
+      "GpuMemoryBus": 256.0,
+      "GpuBandwidth": 448000.0,
+      "GpuBoostClock": 1725.0,
+      "GpuFP32Performance": 7949000.0,
+      "GpuMemoryType": "GDDR6"
+    },
+    "AMD Radeon RX 5700 XT": {
+      "GpuMemorySize": 8000.0,
+      "GpuMemoryBus": 256.0,
+      "GpuBandwidth": 448000.0,
+      "GpuBoostClock": 1905.0,
+      "GpuFP32Performance": 9754000.0,
+      "GpuMemoryType": "GDDR6"
+    },
+    "AMD Radeon RX 580": {
+      "GpuMemorySize": 8000.0,
+      "GpuMemoryBus": 256.0,
+      "GpuBandwidth": 256000.0,
+      "GpuBoostClock": 1340.0,
+      "GpuFP32Performance": 6175000.0,
+      "GpuMemoryType": "GDDR5"
+    },
+    "AMD Radeon RX 590": {
+      "GpuMemorySize": 8000.0,
+      "GpuMemoryBus": 256.0,
+      "GpuBandwidth": 256000.0,
+      "GpuBoostClock": 1545.0,
+      "GpuFP32Performance": 7119000.0,
+      "GpuMemoryType": "GDDR5"
+    },
+    "NVIDIA GeForce GTX 1050 3 GB": {
+      "GpuMemorySize": 3000.0,
+      "GpuMemoryBus": 96.0,
+      "GpuBandwidth": 84100.0,
+      "GpuBoostClock": 1518.0,
+      "GpuFP32Performance": 2332000.0,
+      "GpuMemoryType": "GDDR5"
+    },
+    "NVIDIA GeForce GTX 1050 Ti": {
+      "GpuMemorySize": 4000.0,
+      "GpuMemoryBus": 128.0,
+      "GpuBandwidth": 112100.0,
+      "GpuBoostClock": 1392.0,
+      "GpuFP32Performance": 2138000.0,
+      "GpuMemoryType": "GDDR5"
+    },
+    "NVIDIA GeForce GTX 1060 5 GB": {
+      "GpuMemorySize": 5000.0,
+      "GpuMemoryBus": 160.0,
+      "GpuBandwidth": 160200.0,
+      "GpuBoostClock": 1709.0,
+      "GpuFP32Performance": 4375000.0,
+      "GpuMemoryType": "GDDR5"
+    },
+    "NVIDIA GeForce GTX 1060 6 GB GDDR5X": {
+      "GpuMemorySize": 6000.0,
+      "GpuMemoryBus": 192.0,
+      "GpuBandwidth": 192200.0,
+      "GpuBoostClock": 1709.0,
+      "GpuFP32Performance": 4375000.0,
+      "GpuMemoryType": "GDDR5X"
+    },
+    "NVIDIA GeForce GTX 1070 GDDR5X": {
+      "GpuMemorySize": 8000.0,
+      "GpuMemoryBus": 256.0,
+      "GpuBandwidth": 256300.0,
+      "GpuBoostClock": 1683.0,
+      "GpuFP32Performance": 6463000.0,
+      "GpuMemoryType": "GDDR5X"
+    },
+    "NVIDIA GeForce GTX 1070 Ti": {
+      "GpuMemorySize": 8000.0,
+      "GpuMemoryBus": 256.0,
+      "GpuBandwidth": 256300.0,
+      "GpuBoostClock": 1683.0,
+      "GpuFP32Performance": 8186000.0,
+      "GpuMemoryType": "GDDR5"
+    },
+    "NVIDIA GeForce GTX 1080 11Gbps": {
+      "GpuMemorySize": 8000.0,
+      "GpuMemoryBus": 256.0,
+      "GpuBandwidth": 352300.0,
+      "GpuBoostClock": 1733.0,
+      "GpuFP32Performance": 8873000.0,
+      "GpuMemoryType": "GDDR5X"
+    },
+    "NVIDIA GeForce GTX 1080 Ti": {
+      "GpuMemorySize": 11000.0,
+      "GpuMemoryBus": 352.0,
+      "GpuBandwidth": 484400.0,
+      "GpuBoostClock": 1582.0,
+      "GpuFP32Performance": 11340000.0,
+      "GpuMemoryType": "GDDR5X"
+    },
+    "NVIDIA GeForce GTX 1660": {
+      "GpuMemorySize": 6000.0,
+      "GpuMemoryBus": 192.0,
+      "GpuBandwidth": 192100.0,
+      "GpuBoostClock": 1785.0,
+      "GpuFP32Performance": 5027000.0,
+      "GpuMemoryType": "GDDR5"
+    },
+    "NVIDIA GeForce GTX 1660 SUPER": {
+      "GpuMemorySize": 6000.0,
+      "GpuMemoryBus": 192.0,
+      "GpuBandwidth": 336000.0,
+      "GpuBoostClock": 1785.0,
+      "GpuFP32Performance": 5027000.0,
+      "GpuMemoryType": "GDDR6"
+    },
+    "NVIDIA GeForce GTX 1660 Ti": {
+      "GpuMemorySize": 6000.0,
+      "GpuMemoryBus": 192.0,
+      "GpuBandwidth": 288000.0,
+      "GpuBoostClock": 1770.0,
+      "GpuFP32Performance": 5437000.0,
+      "GpuMemoryType": "GDDR6"
+    },
+    "NVIDIA GeForce GTX 970": {
+      "GpuMemorySize": 4000.0,
+      "GpuMemoryBus": 256.0,
+      "GpuBandwidth": 224400.0,
+      "GpuBoostClock": 1178.0,
+      "GpuFP32Performance": 3920000.0,
+      "GpuMemoryType": "GDDR5"
+    },
+    "NVIDIA GeForce GTX 980": {
+      "GpuMemorySize": 4000.0,
+      "GpuMemoryBus": 256.0,
+      "GpuBandwidth": 224400.0,
+      "GpuBoostClock": 1216.0,
+      "GpuFP32Performance": 4981000.0,
+      "GpuMemoryType": "GDDR5"
+    },
+    "NVIDIA GeForce GTX 980 Ti": {
+      "GpuMemorySize": 6000.0,
+      "GpuMemoryBus": 384.0,
+      "GpuBandwidth": 336600.0,
+      "GpuBoostClock": 1076.0,
+      "GpuFP32Performance": 6060000.0,
+      "GpuMemoryType": "GDDR5"
+    },
+    "NVIDIA GeForce GTX TITAN X": {
+      "GpuMemorySize": 12000.0,
+      "GpuMemoryBus": 384.0,
+      "GpuBandwidth": 336600.0,
+      "GpuBoostClock": 1089.0,
+      "GpuFP32Performance": 6691000.0,
+      "GpuMemoryType": "GDDR5"
+    },
+    "NVIDIA GeForce RTX 2060": {
+      "GpuMemorySize": 6000.0,
+      "GpuMemoryBus": 192.0,
+      "GpuBandwidth": 336000.0,
+      "GpuBoostClock": 1680.0,
+      "GpuFP32Performance": 6451000.0,
+      "GpuMemoryType": "GDDR6"
+    },
+    "NVIDIA GeForce RTX 2060 SUPER": {
+      "GpuMemorySize": 8000.0,
+      "GpuMemoryBus": 256.0,
+      "GpuBandwidth": 448000.0,
+      "GpuBoostClock": 1650.0,
+      "GpuFP32Performance": 7181000.0,
+      "GpuMemoryType": "GDDR6"
+    },
+    "NVIDIA GeForce RTX 2070": {
+      "GpuMemorySize": 8000.0,
+      "GpuMemoryBus": 256.0,
+      "GpuBandwidth": 448000.0,
+      "GpuBoostClock": 1620.0,
+      "GpuFP32Performance": 7465000.0,
+      "GpuMemoryType": "GDDR6"
+    },
+    "NVIDIA GeForce RTX 2070 SUPER": {
+      "GpuMemorySize": 8000.0,
+      "GpuMemoryBus": 256.0,
+      "GpuBandwidth": 448000.0,
+      "GpuBoostClock": 1770.0,
+      "GpuFP32Performance": 9062000.0,
+      "GpuMemoryType": "GDDR6"
+    },
+    "NVIDIA GeForce RTX 2080": {
+      "GpuMemorySize": 8000.0,
+      "GpuMemoryBus": 256.0,
+      "GpuBandwidth": 448000.0,
+      "GpuBoostClock": 1710.0,
+      "GpuFP32Performance": 10070000.0,
+      "GpuMemoryType": "GDDR6"
+    },
+    "NVIDIA GeForce RTX 2080 Ti": {
+      "GpuMemorySize": 11000.0,
+      "GpuMemoryBus": 352.0,
+      "GpuBandwidth": 616000.0,
+      "GpuBoostClock": 1545.0,
+      "GpuFP32Performance": 13450000.0,
+      "GpuMemoryType": "GDDR6"
+    }
+  },
+  "versions": {
+    "python": "3.15.0",
+    "scikit_learn": "1.10.0",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  }
+}

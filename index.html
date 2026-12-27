@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PC Gaming FPS Predictor — scikit-learn ML Pipeline</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #0f172a; color: #e2e8f0; padding: 24px; max-width: 1200px; margin: auto; }
+    header { margin-bottom: 24px; }
+    header h1 { font-size: 2rem; color: #f8fafc; margin-bottom: 6px; }
+    header p { color: #94a3b8; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; }
+    .card .label { font-size: 0.85rem; color: #94a3b8; margin-bottom: 6px; }
+    .card .value { font-size: 1.6rem; font-weight: 700; color: #38bdf8; }
+    .card .sub { font-size: 0.82rem; color: #cbd5e1; margin-top: 4px; }
+
+    .panel { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 22px; margin-bottom: 24px; }
+    .panel h2 { font-size: 1.15rem; color: #f8fafc; margin-bottom: 14px; }
+    .panel h3 { font-size: 0.9rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; margin: 16px 0 10px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.82rem; color: #cbd5e1; }
+    input, select {
+      background: #0f172a; color: #f8fafc; border: 1px solid #334155;
+      padding: 10px 12px; border-radius: 8px; font-size: 0.92rem; width: 100%;
+    }
+    input:focus, select:focus { outline: none; border-color: #38bdf8; }
+
+    .predict-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; margin-top: 20px; padding-top: 18px; border-top: 1px solid #334155;
+    }
+    .btn {
+      background: #6366f1; color: #fff; border: none; padding: 12px 24px;
+      border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { background: #4f46e5; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .result-box {
+      display: flex; align-items: center; gap: 16px; background: #0f172a;
+      border: 1px solid #334155; border-radius: 10px; padding: 12px 18px; min-width: 260px;
+    }
+    .fps-num { font-size: 2rem; font-weight: 800; color: #10b981; }
+    .fps-tier { font-size: 0.9rem; color: #cbd5e1; }
+    .error-msg { color: #f87171; font-size: 0.9rem; }
+
+    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; margin-bottom: 24px; }
+    .chart-box { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; }
+    .chart-box h2 { font-size: 1.05rem; margin-bottom: 12px; color: #f8fafc; }
+
+    .table-wrap { border: 1px solid #334155; border-radius: 10px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 11px 14px; border-bottom: 1px solid #334155; font-size: 0.9rem; }
+    th { background: #0f172a; color: #94a3b8; font-size: 0.8rem; text-transform: uppercase; }
+    tr:last-child td { border-bottom: none; }
+    tr.best-row { background: rgba(16, 185, 129, 0.12); }
+    .badge { background: #10b981; color: #0f172a; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🖥️ PC Gaming FPS Predictor</h1>
+    <p>End-to-end scikit-learn Pipeline (ColumnTransformer + RandomForestRegressor + 5-Fold GridSearchCV)</p>
+  </header>
+
+  <section class="cards" id="kpiCards"></section>
+
+  <section class="panel">
+    <h2>⚡ Live FPS Prediction</h2>
+
+    <div class="grid-3">
+      <div class="field">
+        <label for="cpuPreset">Quick-Fill CPU Preset</label>
+        <select id="cpuPreset"></select>
+      </div>
+      <div class="field">
+        <label for="gpuPreset">Quick-Fill GPU Preset</label>
+        <select id="gpuPreset"></select>
+      </div>
+      <div class="field">
+        <label for="GameName">Game Title</label>
+        <select id="GameName"></select>
+      </div>
+    </div>
+
+    <h3>CPU Specifications (Editable)</h3>
+    <div class="grid-4">
+      <div class="field"><label for="CpuNumberOfCores">Cores</label><input type="number" id="CpuNumberOfCores" step="1" /></div>
+      <div class="field"><label for="CpuNumberOfThreads">Threads</label><input type="number" id="CpuNumberOfThreads" step="1" /></div>
+      <div class="field"><label for="CpuBaseClock">Base Clock (MHz)</label><input type="number" id="CpuBaseClock" step="1" /></div>
+      <div class="field"><label for="CpuTurboClock">Turbo Clock (MHz)</label><input type="number" id="CpuTurboClock" step="10" /></div>
+      <div class="field"><label for="CpuCacheL3">L3 Cache (MB)</label><input type="number" id="CpuCacheL3" step="1" /></div>
+    </div>
+
+    <h3>GPU & Game Settings (Editable)</h3>
+    <div class="grid-4">
+      <div class="field"><label for="GpuMemorySize">VRAM (MB)</label><input type="number" id="GpuMemorySize" step="256" /></div>
+      <div class="field"><label for="GpuMemoryBus">Memory Bus (bit)</label><input type="number" id="GpuMemoryBus" step="32" /></div>
+      <div class="field"><label for="GpuBandwidth">Bandwidth (MB/s)</label><input type="number" id="GpuBandwidth" step="1000" /></div>
+      <div class="field"><label for="GpuBoostClock">Boost Clock (MHz)</label><input type="number" id="GpuBoostClock" step="10" /></div>
+      <div class="field"><label for="GpuFP32Performance">FP32 Perf (MFLOPS)</label><input type="number" id="GpuFP32Performance" step="10000" /></div>
+      <div class="field"><label for="GpuMemoryType">Memory Type</label><select id="GpuMemoryType"></select></div>
+      <div class="field"><label for="GameSetting">Quality Setting</label><select id="GameSetting"></select></div>
+      <div class="field"><label for="GameResolution">Resolution (p)</label><select id="GameResolution"></select></div>
+    </div>
+
+    <div class="predict-bar">
+      <button class="btn" id="predictBtn" onclick="predictFPS()">Predict FPS</button>
+      <div class="result-box" id="resultBox">
+        <div>
+          <div class="fps-num" id="fpsValue">-- FPS</div>
+          <div class="fps-tier" id="fpsTier">Select specs and click Predict FPS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="charts">
+    <div class="chart-box">
+      <h2>Held-Out Test Set: Actual vs. Predicted FPS</h2>
+      <canvas id="scatterChart"></canvas>
+    </div>
+    <div class="chart-box">
+      <h2>Top Feature Importances (%)</h2>
+      <canvas id="featureChart"></canvas>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>🔍 5-Fold Cross-Validated GridSearchCV Results</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>n_estimators</th>
+            <th>max_depth</th>
+            <th>min_samples_leaf</th>
+            <th>Mean 5-Fold CV R²</th>
+            <th>Std Dev</th>
+          </tr>
+        </thead>
+        <tbody id="cvTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script>
+    let META = null;
+
+    function fillSelect(id, items) {
+      const el = document.getElementById(id);
+      el.innerHTML = items.map(v => `<option value="${v}">${v}</option>`).join('');
+    }
+
+    function applyCpuPreset(name) {
+      const specs = META.cpus[name];
+      if (!specs) return;
+      Object.entries(specs).forEach(([k, v]) => {
+        const el = document.getElementById(k);
+        if (el) el.value = v;
+      });
+    }
+
+    function applyGpuPreset(name) {
+      const specs = META.gpus[name];
+      if (!specs) return;
+      Object.entries(specs).forEach(([k, v]) => {
+        const el = document.getElementById(k);
+        if (el) el.value = v;
+      });
+    }
+
+    async function init() {
+      const res = await fetch('./metadata.json');
+      META = await res.json();
+      const m = META.metrics;
+
+      document.getElementById('kpiCards').innerHTML = `
+        <div class="card">
+          <div class="label">Held-Out Test R²</div>
+          <div class="value">${m.test_r2}</div>
+          <div class="sub">vs. Ridge baseline: ${m.baseline_r2}</div>
+        </div>
+        <div class="card">
+          <div class="label">Held-Out Test MAE</div>
+          <div class="value">${m.test_mae} FPS</div>
+          <div class="sub">vs. Ridge baseline: ${m.baseline_mae} FPS</div>
+        </div>
+        <div class="card">
+          <div class="label">Best 5-Fold CV R²</div>
+          <div class="value">${m.best_cv_r2}</div>
+          <div class="sub">RMSE: ${m.test_rmse} FPS</div>
+        </div>
+        <div class="card">
+          <div class="label">Dataset Split (80 / 20)</div>
+          <div class="value">${m.total_rows.toLocaleString()}</div>
+          <div class="sub">${m.train_rows.toLocaleString()} train · ${m.test_rows.toLocaleString()} test</div>
+        </div>
+      `;
+
+      const cpuNames = Object.keys(META.cpus);
+      const gpuNames = Object.keys(META.gpus);
+      fillSelect('cpuPreset', cpuNames);
+      fillSelect('gpuPreset', gpuNames);
+      fillSelect('GameName', META.options.games);
+      fillSelect('GpuMemoryType', META.options.memory_types);
+      fillSelect('GameSetting', META.options.settings);
+      fillSelect('GameResolution', META.options.resolutions);
+
+      document.getElementById('cpuPreset').addEventListener('change', e => applyCpuPreset(e.target.value));
+      document.getElementById('gpuPreset').addEventListener('change', e => applyGpuPreset(e.target.value));
+
+      applyCpuPreset(cpuNames[0]);
+      applyGpuPreset(gpuNames[0]);
+
+      // Scatter chart: Actual vs Predicted
+      new Chart(document.getElementById('scatterChart'), {
+        type: 'scatter',
+        data: {
+          datasets: [{
+            label: 'Held-Out Test Samples',
+            data: META.sample_predictions.map(p => ({ x: p.actual, y: p.predicted })),
+            backgroundColor: 'rgba(56, 189, 248, 0.75)',
+            pointRadius: 4
+          }]
+        },
+        options: {
+          scales: {
+            x: { title: { display: true, text: 'Actual FPS', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: '#334155' } },
+            y: { title: { display: true, text: 'Predicted FPS', color: '#94a3b8' }, ticks: { color: '#94a3b8' }, grid: { color: '#334155' } }
+          },
+          plugins: { legend: { labels: { color: '#e2e8f0' } } }
+        }
+      });
+
+      // Horizontal bar chart: Feature Importances
+      new Chart(document.getElementById('featureChart'), {
+        type: 'bar',
+        data: {
+          labels: META.top_features.map(f => f.feature),
+          datasets: [{
+            label: 'Importance (%)',
+            data: META.top_features.map(f => f.importance),
+            backgroundColor: '#10b981',
+            borderRadius: 5
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          scales: {
+            x: { ticks: { color: '#94a3b8' }, grid: { color: '#334155' } },
+            y: { ticks: { color: '#cbd5e1', font: { size: 11 } }, grid: { display: false } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      // CV Table
+      document.getElementById('cvTableBody').innerHTML = META.cv_results.map((r, i) => `
+        <tr class="${i === 0 ? 'best-row' : ''}">
+          <td>${i === 0 ? '<span class="badge">#1 Best</span>' : '#' + (i + 1)}</td>
+          <td>${r.n_estimators}</td>
+          <td>${r.max_depth}</td>
+          <td>${r.min_samples_leaf}</td>
+          <td><strong>${r.mean_cv_r2.toFixed(4)}</strong></td>
+          <td>±${r.std_cv_r2.toFixed(4)}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function predictFPS() {
+      const btn = document.getElementById('predictBtn');
+      const fpsEl = document.getElementById('fpsValue');
+      const tierEl = document.getElementById('fpsTier');
+      btn.disabled = true;
+      tierEl.textContent = 'Running scikit-learn pipeline...';
+
+      const payload = {
+        CpuNumberOfCores: document.getElementById('CpuNumberOfCores').value,
+        CpuNumberOfThreads: document.getElementById('CpuNumberOfThreads').value,
+        CpuBaseClock: document.getElementById('CpuBaseClock').value,
+        CpuTurboClock: document.getElementById('CpuTurboClock').value,
+        CpuCacheL3: document.getElementById('CpuCacheL3').value,
+        GpuMemorySize: document.getElementById('GpuMemorySize').value,
+        GpuMemoryBus: document.getElementById('GpuMemoryBus').value,
+        GpuBandwidth: document.getElementById('GpuBandwidth').value,
+        GpuBoostClock: document.getElementById('GpuBoostClock').value,
+        GpuFP32Performance: document.getElementById('GpuFP32Performance').value,
+        GameResolution: document.getElementById('GameResolution').value,
+        GameName: document.getElementById('GameName').value,
+        GameSetting: document.getElementById('GameSetting').value,
+        GpuMemoryType: document.getElementById('GpuMemoryType').value,
+      };
+
+      try {
+        const res = await fetch('/api/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Prediction failed');
+        fpsEl.textContent = `${data.predicted_fps} FPS`;
+        tierEl.className = 'fps-tier';
+        tierEl.textContent = data.tier;
+      } catch (err) {
+        fpsEl.textContent = 'Error';
+        tierEl.className = 'error-msg';
+        tierEl.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
